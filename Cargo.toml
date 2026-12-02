@@ -1,0 +1,43 @@
+[package]
+name = "bili-lite"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-low-memory native Bilibili desktop music player with macOS 27 Liquid Glass UI"
+
+[dependencies]
+iced = { version = "0.13", default-features = false, features = ["wgpu", "tiny-skia", "tokio", "image", "canvas", "advanced"] }
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json", "cookies", "gzip"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+md-5 = "0.10"
+qrcode = "0.14"
+cosmic-text = "0.12"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+libloading = "0.8"
+tray-icon = "0.19"
+directories = "5"
+urlencoding = "2"
+raw-window-handle = "0.6"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_LibraryLoader",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_Controls",
+    "Win32_System_WinRT",
+    "Media",
+    "Media_Playback",
+    "Foundation",
+    "Storage_Streams",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

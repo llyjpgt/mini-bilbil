@@ -1,0 +1,14 @@
+# Build outputs & large runtime binaries
+/target/
+/dist/
+/runtime/
+*.dll
+*.exe
+*.zip
+*.log
+
+# Personal docs & local session credentials (NEVER commit!)
+PROJECT_DOCS.md
+session.json
+session_backup.json
+.env
